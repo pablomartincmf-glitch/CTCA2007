@@ -164,6 +164,37 @@
                     >
                 </div>
 
+                <!-- Contacto: Teléfono y Email -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="telefono" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Teléfono / WhatsApp <span class="text-red-600">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="telefono" 
+                            name="telefono" 
+                            required
+                            placeholder="Ej: +54 9 351 1234567"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Dirección de Email <span class="text-red-600">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            placeholder="tuemail@ejemplo.com"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-transparent"
+                        >
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <!-- 2. País -->
                     <div>
@@ -379,7 +410,7 @@
         // CONFIGURACIÓN DE GOOGLE SHEETS (APPS SCRIPT)
         // Pega aquí la URL de implementación de tu Google Apps Script (termina en /exec)
         // =========================================================================
-        const GOOGLE_SHEET_SURVEY_URL = "https://script.google.com/macros/s/AKfycbxTLcq8hJ_FUecFlR1hh_7vJbzphTWdGuVx8YBJBY_2a2Z_zUEfuqno5SsXzofPMHj8/exec";
+        const GOOGLE_SHEET_SURVEY_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT_CTCA";
 
         const form = document.getElementById('ctcaForm');
         const alertBox = document.getElementById('formAlert');
@@ -396,13 +427,11 @@
             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        function hideAlert() {
-            alertBox.classList.add('hidden');
-        }
-
-        // Actualiza la barra de progreso superior según los 7 campos requeridos
+        // Actualiza la barra de progreso superior según los 9 campos requeridos
         function updateProgress() {
             const nombreOk = document.getElementById('nombre').value.trim() !== '';
+            const telefonoOk = document.getElementById('telefono').value.trim() !== '';
+            const emailOk = document.getElementById('email').value.trim() !== '';
             const paisOk = document.getElementById('pais').value.trim() !== '';
             const provinciaOk = document.getElementById('provincia').value.trim() !== '';
             const diasOk = document.getElementById('diasAsistencia').value !== '';
@@ -410,8 +439,8 @@
             const masDiasOk = document.querySelector('input[name="masDiasCordoba"]:checked') !== null;
             const acompananteOk = document.querySelector('input[name="conAcompanante"]:checked') !== null;
 
-            const completed = [nombreOk, paisOk, provinciaOk, diasOk, transporteOk, masDiasOk, acompananteOk].filter(Boolean).length;
-            const percent = Math.round((completed / 7) * 100);
+            const completed = [nombreOk, telefonoOk, emailOk, paisOk, provinciaOk, diasOk, transporteOk, masDiasOk, acompananteOk].filter(Boolean).length;
+            const percent = Math.round((completed / 9) * 100);
 
             document.getElementById('progressText').textContent = `${percent}% completado`;
             document.getElementById('progressBar').style.width = `${percent}%`;
@@ -425,9 +454,16 @@
             e.preventDefault();
             hideAlert();
 
+            if (!GOOGLE_SHEET_SURVEY_URL || GOOGLE_SHEET_SURVEY_URL.includes('PEGA_AQUI')) {
+                showAlert('Falta configurar la URL de Google Apps Script en el código (variable GOOGLE_SHEET_SURVEY_URL).', false);
+                return;
+            }
+
             const payload = {
                 fecha: new Date().toLocaleString('es-AR'),
                 nombre: document.getElementById('nombre').value.trim(),
+                telefono: document.getElementById('telefono').value.trim(),
+                email: document.getElementById('email').value.trim(),
                 provincia: document.getElementById('provincia').value.trim(),
                 pais: document.getElementById('pais').value.trim(),
                 diasAsistencia: document.getElementById('diasAsistencia').value,
