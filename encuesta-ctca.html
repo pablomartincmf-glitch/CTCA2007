@@ -379,7 +379,7 @@
         // CONFIGURACIÓN DE GOOGLE SHEETS (APPS SCRIPT)
         // Pega aquí la URL de implementación de tu Google Apps Script (termina en /exec)
         // =========================================================================
-        const GOOGLE_SHEET_SURVEY_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT_CTCA";
+        const GOOGLE_SHEET_SURVEY_URL = "https://script.google.com/macros/s/AKfycbxTLcq8hJ_FUecFlR1hh_7vJbzphTWdGuVx8YBJBY_2a2Z_zUEfuqno5SsXzofPMHj8/exec";
 
         const form = document.getElementById('ctcaForm');
         const alertBox = document.getElementById('formAlert');
@@ -424,11 +424,6 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             hideAlert();
-
-            if (!GOOGLE_SHEET_SURVEY_URL || GOOGLE_SHEET_SURVEY_URL.includes('PEGA_AQUI')) {
-                showAlert('Falta configurar la URL de Google Apps Script en el código (variable GOOGLE_SHEET_SURVEY_URL).', false);
-                return;
-            }
 
             const payload = {
                 fecha: new Date().toLocaleString('es-AR'),
