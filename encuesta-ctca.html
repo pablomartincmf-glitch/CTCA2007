@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Oficial - Coleccionistas de Tapas Corona de Argentina (CTCA)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+            background-size: 20px 20px;
+        }
+        /* Estilo personalizado para botones tipo opción (radio/checkbox cards) */
+        .option-card input:checked + .option-box {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+        }
+        .option-card input:checked + .option-box .check-indicator {
+            background-color: #0284c7;
+            border-color: #0284c7;
+        }
+        .option-card input:checked + .option-box .check-indicator::after {
+            opacity: 1;
+        }
+        .check-indicator::after {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: white;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Franja superior temática Argentina + Tapa Corona -->
+    <div class="h-2 w-full bg-gradient-to-r from-sky-400 via-amber-400 to-sky-400"></div>
+
+    <!-- Encabezado de la Comunidad CTCA -->
+    <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <!-- Ícono SVG de Tapa Corona con colores celeste/dorado -->
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-sky-700 flex items-center justify-center shadow-md shrink-0 text-white">
+                    <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Borde dentado de tapa corona -->
+                        <path d="M32 4L36.5 9.2L43.2 7.5L45.5 14L52.3 15.1L52 22L57.8 25.8L54.8 32L57.8 38.2L52 42L52.3 48.9L45.5 50L43.2 56.5L36.5 54.8L32 60L27.5 54.8L20.8 56.5L18.5 50L11.7 48.9L12 42L6.2 38.2L9.2 32L6.2 25.8L12 22L11.7 15.1L18.5 14L20.8 7.5L27.5 9.2L32 4Z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="32" cy="32" r="17" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+                        <circle cx="32" cy="32" r="5" fill="#FBBF24"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Censo & Encuesta CTCA</h1>
+                        <span class="bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-sky-200">
+                            Argentina
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500">Coleccionistas de Tapas Corona de Argentina</p>
+                </div>
+            </div>
+
+            <!-- Indicador de progreso -->
+            <div class="hidden sm:flex flex-col items-end">
+                <span id="progressText" class="text-xs font-semibold text-sky-700">0% completado</span>
+                <div class="w-28 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+                    <div id="progressBar" class="h-full bg-sky-500 transition-all duration-300 w-0"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8 flex-grow w-full">
+
+        <!-- Tarjeta de Bienvenida -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+            <div class="bg-gradient-to-r from-sky-600 via-sky-500 to-blue-600 px-6 py-6 text-white">
+                <h2 class="text-xl sm:text-2xl font-bold">¡Hola, colega coleccionista! 🇦🇷</h2>
+                <p class="mt-2 text-sky-50 text-sm sm:text-base leading-relaxed">
+                    Desde <strong>CTCA (Coleccionistas de Tapas Corona de Argentina)</strong> queremos conocer mejor los intereses de nuestra comunidad para organizar próximos encuentros, canjes, catálogos y novedades.
+                </p>
+            </div>
+            <div class="px-6 py-3.5 bg-amber-50/80 border-t border-amber-100 flex items-center gap-2.5 text-xs sm:text-sm text-amber-900">
+                <span class="text-base">⏱️</span>
+                <span>Completar la encuesta te tomará menos de <strong>2 minutos</strong>. ¡Gracias por sumar tu aporte!</span>
+            </div>
+        </div>
+
+        <!-- Mensaje de Confirmación (Oculto hasta enviar con éxito) -->
+        <div id="successScreen" class="hidden bg-white rounded-2xl shadow-md border border-emerald-200 p-8 text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                ✓
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900">¡Respuestas registradas con éxito!</h3>
+            <p class="text-slate-600 max-w-md mx-auto text-sm sm:text-base">
+                Muchas gracias por participar en el censo de <strong>Coleccionistas de Tapas Corona de Argentina (CTCA)</strong>. Tus datos ya quedaron guardados en nuestra planilla.
+            </p>
+            <div class="pt-4">
+                <button 
+                    type="button" 
+                    onclick="resetSurvey()" 
+                    class="inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-sm transition-colors cursor-pointer"
+                >
+                    Enviar otra respuesta
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulario de Encuesta -->
+        <form id="ctcaForm" class="space-y-6">
+
+            <!-- BLOQUE 1: Datos del Coleccionista -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-5">
+                <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                    <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 font-bold text-sm flex items-center justify-center">1</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Sobre vos y tu colección</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="nombre" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nombre y Apellido (o Apodo en el grupo) <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre" 
+                            required
+                            placeholder="Ej: Juan Pérez"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="provincia" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Provincia / Localidad <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="provincia" 
+                            name="provincia" 
+                            required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                        >
+                            <option value="">Seleccioná tu provincia...</option>
+                            <option value="Buenos Aires">Buenos Aires</option>
+                            <option value="CABA">Ciudad Autónoma de Buenos Aires (CABA)</option>
+                            <option value="Catamarca">Catamarca</option>
+                            <option value="Chaco">Chaco</option>
+                            <option value="Chubut">Chubut</option>
+                            <option value="Córdoba">Córdoba</option>
+                            <option value="Corrientes">Corrientes</option>
+                            <option value="Entre Ríos">Entre Ríos</option>
+                            <option value="Formosa">Formosa</option>
+                            <option value="Jujuy">Jujuy</option>
+                            <option value="La Pampa">La Pampa</option>
+                            <option value="La Rioja">La Rioja</option>
+                            <option value="Mendoza">Mendoza</option>
+                            <option value="Misiones">Misiones</option>
+                            <option value="Neuquén">Neuquén</option>
+                            <option value="Río Negro">Río Negro</option>
+                            <option value="Salta">Salta</option>
+                            <option value="San Juan">San Juan</option>
+                            <option value="San Luis">San Luis</option>
+                            <option value="Santa Cruz">Santa Cruz</option>
+                            <option value="Santa Fe">Santa Fe</option>
+                            <option value="Santiago del Estero">Santiago del Estero</option>
+                            <option value="Tierra del Fuego">Tierra del Fuego</option>
+                            <option value="Tucumán">Tucumán</option>
+                            <option value="Exterior">Otro país (Coleccionista del exterior)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="tiempoColeccionando" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            ¿Hace cuánto coleccionás tapas corona? <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="tiempoColeccionando" 
+                            name="tiempoColeccionando" 
+                            required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                        >
+                            <option value="">Elegí una opción...</option>
+                            <option value="Menos de 1 año">Menos de 1 año (Recién empiezo)</option>
+                            <option value="Entre 1 y 3 años">Entre 1 y 3 años</option>
+                            <option value="Entre 3 y 10 años">Entre 3 y 10 años</option>
+                            <option value="Más de 10 años">Más de 10 años (Veterano)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cantidadTapas" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Tamaño aproximado de tu colección <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="cantidadTapas" 
+                            name="cantidadTapas" 
+                            required
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                        >
+                            <option value="">Elegí un rango...</option>
+                            <option value="Menos de 500 tapas">Menos de 500 tapas</option>
+                            <option value="500 a 2.000 tapas">500 a 2.000 tapas</option>
+                            <option value="2.000 a 5.000 tapas">2.000 a 5.000 tapas</option>
+                            <option value="5.000 a 15.000 tapas">5.000 a 15.000 tapas</option>
+                            <option value="Más de 15.000 tapas">Más de 15.000 tapas</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 2: Temática y Preferencias -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-5">
+                <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 font-bold text-sm flex items-center justify-center">2</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Temática de Colección</h3>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+                        ¿Qué tipo de tapas coleccionás principalmente? (Podés marcar varias) <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="tematicasGroup">
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="tematicas" value="Cervezas Argentinas" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🍺 Cervezas Argentinas</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="tematicas" value="Gaseosas y Bebidas sin alcohol" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🥤 Gaseosas y Aguas</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="tematicas" value="Tapas Extranjeras / Mundial" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🌎 Tapas Extranjeras / Mundial</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="tematicas" value="Antiguas / Vintage (Corcho)" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🏺 Antiguas / Vintage (Corcho)</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="tematicas" value="Artesanales" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🍻 Cervezas Artesanales</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="tematicas" value="De todo un poco (General)" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">✨ De todo un poco (General)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+                        ¿En qué estado preferís incorporar tapas a tu colección? <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="option-card cursor-pointer">
+                            <input type="radio" name="estadoPreferido" value="Solo nuevas (sin doblar)" required class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-2.5 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">Solo nuevas / sin uso</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="radio" name="estadoPreferido" value="Destapadas en buen estado" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-2.5 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">Destapadas sanas</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="radio" name="estadoPreferido" value="Ambas (Nuevas y usadas)" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-2.5 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">Ambas por igual</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOQUE 3: Comunidad CTCA, Canjes y Encuentros -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-7 space-y-5">
+                <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center">3</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Actividades y Encuentros CTCA</h3>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+                        ¿Participarías de un Encuentro Nacional / Regional de canje presencial? <span class="text-red-500">*</span>
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="option-card cursor-pointer">
+                            <input type="radio" name="encuentroPresencial" value="Sí, seguro" required class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-2.5 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">Sí, seguro voy</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="radio" name="encuentroPresencial" value="Depende la ciudad/fecha" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-2.5 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">Depende la sede</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="radio" name="encuentroPresencial" value="Por ahora no" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-2.5 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">Por ahora no</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2.5">
+                        ¿Qué iniciativas te gustaría impulsar dentro de CTCA? (Podés elegir varias)
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="iniciativas" value="Catálogo colaborativo de tapas argentinas" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">📖 Catálogo de tapas argentinas</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="iniciativas" value="Tapa conmemorativa oficial CTCA" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🏅 Tapa conmemorativa CTCA</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="iniciativas" value="Canjes grupales por correo" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">📦 Canjes grupales / Sorteos</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card cursor-pointer">
+                            <input type="checkbox" name="iniciativas" value="Compras comunitarias de insumos (folios/álbumes)" class="sr-only">
+                            <div class="option-box border border-slate-200 rounded-xl p-3.5 flex items-center gap-3 hover:border-sky-300 transition-all">
+                                <span class="check-indicator w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                                <span class="text-sm font-medium text-slate-700">🗂️ Compra comunitaria de insumos</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="usuarioColnect" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Usuario en Colnect / Instagram / Facebook (Opcional)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="usuarioColnect" 
+                        name="usuarioColnect" 
+                        placeholder="Ej: @usuario_tapas o link a tu perfil de Colnect"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                    >
+                </div>
+
+                <div>
+                    <label for="comentarios" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Sugerencias, ideas o comentarios para el grupo (Opcional)
+                    </label>
+                    <textarea 
+                        id="comentarios" 
+                        name="comentarios" 
+                        rows="3"
+                        placeholder="Contanos qué te gustaría ver en CTCA o dejá tu mensaje para la comunidad..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
+                    ></textarea>
+                </div>
+            </section>
+
+            <!-- Mensaje de validación o error de red -->
+            <div id="formAlert" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+            <!-- Botón de Envío -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 pb-8">
+                <p class="text-xs text-slate-500 text-center sm:text-left">
+                    Los campos marcados con <span class="text-red-500 font-bold">*</span> son obligatorios.
+                </p>
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 disabled:bg-slate-400 text-white font-bold text-sm sm:text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
+                >
+                    <span id="submitBtnText">Enviar mis respuestas</span>
+                    <svg id="submitSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
+        <p class="font-semibold text-slate-700">CTCA — Coleccionistas de Tapas Corona de Argentina</p>
+        <p class="text-xs text-slate-400 mt-1">Hecho con pasión por el coleccionismo 🇦🇷</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // CONFIGURACIÓN DE GOOGLE SHEETS (APPS SCRIPT)
+        // Pega aquí la URL de implementación de tu Google Apps Script (termina en /exec)
+        // =========================================================================
+        const GOOGLE_SHEET_SURVEY_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT_CTCA";
+
+        const form = document.getElementById('ctcaForm');
+        const alertBox = document.getElementById('formAlert');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const submitSpinner = document.getElementById('submitSpinner');
+
+        // Muestra mensajes amigables en pantalla sin usar alert()
+        function showAlert(message, isError = true) {
+            alertBox.textContent = message;
+            alertBox.className = isError
+                ? 'rounded-xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+                : 'rounded-xl p-4 text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200';
+            alertBox.classList.remove('hidden');
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideAlert() {
+            alertBox.classList.add('hidden');
+        }
+
+        // Actualiza la barra de progreso superior según campos completados
+        function updateProgress() {
+            const nombreOk = document.getElementById('nombre').value.trim() !== '';
+            const provinciaOk = document.getElementById('provincia').value !== '';
+            const tiempoOk = document.getElementById('tiempoColeccionando').value !== '';
+            const cantidadOk = document.getElementById('cantidadTapas').value !== '';
+            const tematicasOk = document.querySelectorAll('input[name="tematicas"]:checked').length > 0;
+            const estadoOk = document.querySelector('input[name="estadoPreferido"]:checked') !== null;
+            const encuentroOk = document.querySelector('input[name="encuentroPresencial"]:checked') !== null;
+
+            const completed = [nombreOk, provinciaOk, tiempoOk, cantidadOk, tematicasOk, estadoOk, encuentroOk].filter(Boolean).length;
+            const percent = Math.round((completed / 7) * 100);
+
+            document.getElementById('progressText').textContent = `${percent}% completado`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+        }
+
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // Envío del formulario hacia Google Sheets
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            // Validar que haya al menos una temática marcada
+            const tematicasChecked = Array.from(document.querySelectorAll('input[name="tematicas"]:checked')).map(el => el.value);
+            if (tematicasChecked.length === 0) {
+                showAlert('Por favor, seleccioná al menos una temática de colección en el bloque 2.');
+                return;
+            }
+
+            if (!GOOGLE_SHEET_SURVEY_URL || GOOGLE_SHEET_SURVEY_URL.includes('PEGA_AQUI')) {
+                showAlert('Falta configurar la URL de Google Apps Script en el código (variable GOOGLE_SHEET_SURVEY_URL).', false);
+                return;
+            }
+
+            const iniciativasChecked = Array.from(document.querySelectorAll('input[name="iniciativas"]:checked')).map(el => el.value);
+
+            const payload = {
+                fecha: new Date().toLocaleString('es-AR'),
+                nombre: document.getElementById('nombre').value.trim(),
+                provincia: document.getElementById('provincia').value,
+                tiempoColeccionando: document.getElementById('tiempoColeccionando').value,
+                cantidadTapas: document.getElementById('cantidadTapas').value,
+                tematicas: tematicasChecked.join(', '),
+                estadoPreferido: document.querySelector('input[name="estadoPreferido"]:checked').value,
+                encuentroPresencial: document.querySelector('input[name="encuentroPresencial"]:checked').value,
+                iniciativas: iniciativasChecked.length > 0 ? iniciativasChecked.join(', ') : 'Ninguna seleccionada',
+                usuarioColnect: document.getElementById('usuarioColnect').value.trim(),
+                comentarios: document.getElementById('comentarios').value.trim()
+            };
+
+            // Estado cargando
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'Guardando respuestas...';
+            submitSpinner.classList.remove('hidden');
+
+            try {
+                // Usamos text/plain para evitar preflight CORS en Google Apps Script y asegurar entrega limpia
+                await fetch(GOOGLE_SHEET_SURVEY_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // Mostrar pantalla de éxito
+                form.classList.add('hidden');
+                document.getElementById('successScreen').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('Error al enviar encuesta:', error);
+                showAlert('Hubo un problema de conexión al enviar tus respuestas. Por favor, intentá nuevamente en unos segundos.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = 'Enviar mis respuestas';
+                submitSpinner.classList.add('hidden');
+            }
+        });
+
+        function resetSurvey() {
+            form.reset();
+            updateProgress();
+            hideAlert();
+            document.getElementById('successScreen').classList.add('hidden');
+            form.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
