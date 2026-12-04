@@ -427,6 +427,11 @@
             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
+        function hideAlert() {
+            alertBox.classList.add('hidden');
+            alertBox.textContent = '';
+        }
+
         // Actualiza la barra de progreso superior según los 9 campos requeridos
         function updateProgress() {
             const nombreOk = document.getElementById('nombre').value.trim() !== '';
@@ -453,6 +458,11 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             hideAlert();
+
+            if (!GOOGLE_SHEET_SURVEY_URL || GOOGLE_SHEET_SURVEY_URL.includes('PEGA_AQUI')) {
+                showAlert('Falta configurar la URL de Google Apps Script en el código (variable GOOGLE_SHEET_SURVEY_URL).', false);
+                return;
+            }
 
             const payload = {
                 fecha: new Date().toLocaleString('es-AR'),
