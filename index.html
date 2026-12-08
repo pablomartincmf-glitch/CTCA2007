@@ -107,6 +107,42 @@
                     </p>
                 </div>
             </div>
+
+            <!-- Información de Sede y Aranceles -->
+            <div class="p-5 sm:px-8 sm:py-5 bg-white border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Sede del Evento -->
+                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0 text-lg">
+                        📍
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Sede del Evento</span>
+                        <p class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">Hotel Sussex</p>
+                        <p class="text-xs sm:text-sm text-slate-600">Buenos Aires 59, Córdoba Capital</p>
+                    </div>
+                </div>
+
+                <!-- Valor de Inscripción y Descuento -->
+                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-lg">
+                        🎟️
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-emerald-800">Valor de Inscripción</span>
+                        <div class="flex items-baseline gap-2 flex-wrap mt-0.5">
+                            <span class="text-base sm:text-lg font-extrabold text-emerald-700">$60.000</span>
+                            <span class="text-xs text-slate-500 line-through font-medium">$70.000</span>
+                            <span class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                                Descuento anticipado
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-700 mt-1 leading-snug">
+                            Abonando antes del <strong>31 de Enero</strong> queda en <strong>$60.000</strong> (valor general: <strong>$70.000</strong>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <div class="px-6 py-3 bg-sky-50/90 border-t border-sky-100 flex items-center gap-2.5 text-xs sm:text-sm text-blue-950">
                 <span class="text-base">📋</span>
                 <span>Esta pre-inscripción no tiene compromiso de pago y nos permite reservar espacios y beneficios para los asistentes.</span>
@@ -410,7 +446,7 @@
         // CONFIGURACIÓN DE GOOGLE SHEETS (APPS SCRIPT)
         // Pega aquí la URL de implementación de tu Google Apps Script (termina en /exec)
         // =========================================================================
-        const GOOGLE_SHEET_SURVEY_URL = "https://script.google.com/macros/s/AKfycbwMCDf2YQvO7WOcfvM7HjwFzvF8kkn9YS_9SMJfRexRu0betNoYdH8tEWelNsp8k_gy/exec";
+        const GOOGLE_SHEET_SURVEY_URL = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT_CTCA";
 
         const form = document.getElementById('ctcaForm');
         const alertBox = document.getElementById('formAlert');
